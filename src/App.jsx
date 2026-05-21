@@ -5,7 +5,14 @@ function App() {
   const [scores, setScores] = useState([])
 
   useEffect(() => {
-    fetch('https://www.thesportsdb.com/api/v1/json/3/eventsday.php?d=2024-02-11&s=Soccer')
+    const date = new Date();
+    const formattedDate = date.toLocaleDateString('en-CA', {
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+    }).replace(/\//g, '-');
+
+    fetch(`https://www.thesportsdb.com/api/v1/json/3/eventsday.php?d=${formattedDate}&s=Soccer`)
       .then(res => res.json())
       .then(data => setScores(data.events))
   }, [])
